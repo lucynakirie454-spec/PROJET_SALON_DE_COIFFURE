@@ -2,3 +2,4 @@
 - Code de modele/, ecran/, tests/, Salon.jenga et premiere version des documents : ecrits avec
   l'assistant Claude (Anthropic), decembre 2026. A completer avec ce que chaque membre a modifie.
 - Kit NKCanvas 1.0.0 et NKCode 1.7.1 : Rihen.
+- tests/cas_limites.h : 24 cas de test supplémentaires, première version écrite avec l'assistant Claude (Anthropic), décembre 2026, puis ajoutés au dépôt par la binôme.
