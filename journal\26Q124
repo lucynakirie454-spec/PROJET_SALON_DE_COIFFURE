@@ -1,0 +1,14 @@
+# Journal de bord : A REMPLIR (nom et matricule)
+
+## Semaine 3 (du 14 au 20 décembre 2026)
+
+### Ce que j'ai fait
+- J'ai rejoint le dépôt cette semaine. Ma binôme a écrit le modèle, l'écran et le test principal.
+- J'ai ajouté au dépôt un fichier de 24 cas de test supplémentaires (`tests/cas_limites.h`) et branché son appel dans `tests/test_modele.cpp`. Ce fichier a été préparé avec l'assistant Claude, c'est indiqué dans CREDITS.md.
+- Mes commits : A REMPLIR (résultat de `git log --oneline`).
+
+### Ce qui a résisté
+- Je n'ai pas eu le temps de travailler sur le code cette semaine (A REMPLIR : la vraie raison, avec tes mots).
+
+### Ce que je fais ensuite
+- À partir du 22 décembre, je travaille avec ma binôme : je lis le modèle (`modele/Salon.cpp`), je reprends `docs/FICHE.md` avec la gérante du salon, je mesure le temps d'image sur ma machine et je prends en charge le module des tests.
