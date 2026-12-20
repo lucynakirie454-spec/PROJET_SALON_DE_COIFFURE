@@ -1,0 +1,46 @@
+# Espace Jenga. Le kit NKCanvas 1.0.0 se decompresse dans Kits/ (on doit avoir Kits/NKCanvas/).
+from Jenga import *
+from Jenga.GlobalToolchains import RegisterJengaGlobalToolchains
+
+kitpaths("Kits")
+loadkit("NKCanvas")
+
+
+def reglages():
+    language("C++")
+    cppdialect("C++17")
+    location("%{wks.location}")
+    includedirs(["%{wks.location}/modele"])
+    objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+    targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+    usenkcanvas()
+    with filter("system:Windows"):
+        usetoolchain("clang-mingw")
+        defines(["WIN32_LEAN_AND_MEAN", "_UNICODE", "UNICODE"])
+        # tout est lie en dur : le programme tourne sur un PC sans outils
+        linkoptions(["-static"])
+    with filter("system:Linux"):
+        usetoolchain("clang-native")
+    with filter("config:Debug"):
+        optimize("Off")
+        symbols(True)
+    with filter("config:Release"):
+        optimize("Speed")
+
+
+with workspace("Salon"):
+    RegisterJengaGlobalToolchains()
+    configurations(["Debug", "Release"])
+    targetoses([TargetOS.WINDOWS, TargetOS.LINUX])
+    targetarchs([TargetArch.X86_64])
+    startproject("Salon")
+
+    with project("Salon"):
+        windowedapp()
+        files(["modele/**.cpp", "ecran/**.cpp"])
+        reglages()
+
+    with project("Tests"):
+        consoleapp()
+        files(["modele/**.cpp", "tests/**.cpp"])
+        reglages()

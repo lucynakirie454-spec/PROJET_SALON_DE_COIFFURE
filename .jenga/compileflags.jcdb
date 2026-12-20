@@ -1,0 +1,19 @@
+# jcdb/1  Jenga Compilation DataBase
+compiler	C:/Users/Lenovo/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe
+msvc	0
+project	Salon
+dir	C:\Users\Lenovo\Desktop\NkCode\salon
+std	c++17
+inc	C:\Users\Lenovo\Desktop\NkCode\salon\modele
+inc	C:\Users\Lenovo\Desktop\NkCode\salon\Kits\NKCanvas\include
+def	WIN32_LEAN_AND_MEAN
+def	_UNICODE
+def	UNICODE
+project	Tests
+dir	C:\Users\Lenovo\Desktop\NkCode\salon
+std	c++17
+inc	C:\Users\Lenovo\Desktop\NkCode\salon\modele
+inc	C:\Users\Lenovo\Desktop\NkCode\salon\Kits\NKCanvas\include
+def	WIN32_LEAN_AND_MEAN
+def	_UNICODE
+def	UNICODE

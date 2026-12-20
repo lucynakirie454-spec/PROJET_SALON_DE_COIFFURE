@@ -1,0 +1,4 @@
+# Ce que l'equipe n'a pas fait seule
+- Code de modele/, ecran/, tests/, Salon.jenga et premiere version des documents : ecrits avec
+  l'assistant Claude (Anthropic), decembre 2026. A completer avec ce que chaque membre a modifie.
+- Kit NKCanvas 1.0.0 et NKCode 1.7.1 : Rihen.
