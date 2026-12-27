@@ -1,3 +1,4 @@
+//jalon semain 4 - mise a jour du modele
 // Le salon : garde les reservations et applique les regles.
 #pragma once
 #include <memory>
