@@ -1,3 +1,4 @@
+// JALON S3 : fenetre, planning, formulaire, histogramme. JALON S4 : reperes "JALON S4" (Sauver, relecture).
 // L'ecran : NkCanvasGuiApp. Widgets NKGui pour la saisie, dessin pour le planning et l'histogramme.
 #include <cstdio>
 #include <string>
@@ -12,6 +13,10 @@ using namespace nkentseu::renderer;
 using nkgui::NkColor;
 using nkgui::NkGuiKey;
 using nkgui::NkRect;
+
+// Le fichier ou le salon est sauvegarde (jalon S4). Il se cree a cote du programme.
+static const char *FICHIER = "salon.txt";
+static const char *FICHIER_EXEMPLE = "salon_exemple.txt";
 
 static const char *COIFFEURS[Salon::NB_COIFFEURS] = {"Mireille", "Sandra", "Junior"};
 static const char *JOURS[Salon::NB_JOURS] = {"Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"};
@@ -36,6 +41,14 @@ public:
         Config().height = 660;
         Config().resizable = false;
         Config().clearColor = {26, 29, 36, 255};
+
+        // JALON S4 : au lancement, on relit les reservations sauvegardees.
+        const Bilan b = mSalon.Charger(mFichier);
+        if (b.lues > 0 || b.ignorees > 0) {
+            std::string m = std::to_string(b.lues) + " réservation(s) rechargée(s).";
+            if (b.ignorees > 0) m += " " + std::to_string(b.ignorees) + " ligne(s) abîmée(s) ignorée(s).";
+            Message(m, b.ignorees > 0);
+        }
     }
 
 protected:
@@ -43,7 +56,11 @@ protected:
 
     NkOptional<int> OnCommandLine(const NkVector<NkString> &args) override {
         for (usize i = 0; i < args.Size(); ++i)
-            if (args[i] == NkString("--exemple")) Exemple();
+            if (args[i] == NkString("--exemple")) {
+                // Les exemples ont leur propre fichier : ils n'ecrasent jamais les vraies reservations.
+                mFichier = FICHIER_EXEMPLE;
+                Exemple();
+            }
         return NkOptional<int>();
     }
 
@@ -169,9 +186,13 @@ private:
                 mSalon.Annuler(mChoisie);
                 mChoisie = -1;
                 Message("Réservation annulée.", false);
+                Sauver();
             }
         }
-        if (mSalon.Liste().empty() && nkgui::Button(ui, "Charger un exemple", NkRect(20, 612, 300, 30))) Exemple();
+        if (mSalon.Liste().empty() && nkgui::Button(ui, "Charger un exemple", NkRect(20, 612, 300, 30))) {
+            Exemple();
+            Sauver();
+        }
     }
 
     void Planning(nkgui::NkGuiDrawList &dl) {
@@ -283,6 +304,7 @@ private:
         if (v != Resultat::OK) return Refus(v, Salon::Duree(mSorte), -1);
         mNom[0] = '\0';
         Message("Réservation enregistrée.", false);
+        Sauver();
     }
 
     void Deplacer() {
@@ -292,6 +314,13 @@ private:
         const Resultat v = mSalon.Deplacer(mChoisie, mCoiffeur, mJour, mDebut);
         if (v != Resultat::OK) return Refus(v, duree, mChoisie);
         Message("Réservation déplacée.", false);
+        Sauver();
+    }
+
+    // JALON S4 : apres chaque changement accepte, on ecrit le fichier. Si l'ecriture echoue,
+    // on le dit a l'ecran : on ne laisse pas croire que tout est enregistre.
+    void Sauver() {
+        if (!mSalon.Sauver(mFichier)) Message("Attention : sauvegarde impossible dans " + mFichier, true);
     }
 
     void Exemple() {
@@ -305,6 +334,7 @@ private:
     }
 
     Salon mSalon;
+    std::string mFichier = FICHIER;
     char mNom[32] = {};
     std::string mMessage;
     Sorte mSorte = Sorte::COUPE;
