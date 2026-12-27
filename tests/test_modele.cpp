@@ -1,6 +1,8 @@
 // Scenario console, sans fenetre : toutes les operations du salon.
 #include <cstdio>
 #include "Salon.h"
+#include "cas_limites.h"
+#include "test_sauvegarde.h"
 
 static int gEchecs = 0;
 static void Verifie(bool ok, const char *quoi) {
@@ -31,6 +33,8 @@ int main() {
     Verifie(!s.Annuler(1) && s.Deplacer(1, 0, 0, 9 * H) == Resultat::INTROUVABLE, "15. reservation disparue");
     Verifie(s.Reserver(Sorte::COUPE, 0, 0, 10 * H, "   ") == Resultat::NOM_VIDE, "16. nom vide refuse");
 
-    std::printf("\n%d echec(s)\n", gEchecs);
+    gEchecs += CasLimites();
+    gEchecs += sauvegarde::TestsSauvegarde();
+    std::printf("\n%d echec(s) au total\n", gEchecs);
     return gEchecs == 0 ? 0 : 1;
 }
