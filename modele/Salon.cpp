@@ -1,3 +1,5 @@
+//salon.cpp mise a jour semaine 4
+
 #include "Salon.h"
 
 std::unique_ptr<Reservation> Salon::Creer(Sorte sorte, int id, int coiffeur, int jour, int debut,

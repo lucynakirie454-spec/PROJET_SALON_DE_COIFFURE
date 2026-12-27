@@ -1,3 +1,4 @@
+//jalon 4 mise a jours 
 // La famille d'objets du salon : une Reservation, et ses trois sortes de prestations.
 // Ce dossier ne connait ni NKWindow, ni NKCanvas, ni NKGui.
 #pragma once
