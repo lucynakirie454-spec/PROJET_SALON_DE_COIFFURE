@@ -24,6 +24,7 @@ lancement. Le fichier se lit dans le Bloc-notes : une reservation par ligne. `--
 fichier, `salon_exemple.txt`, pour ne pas toucher aux vraies reservations.
 ```
 ## Video
+pour le dernier jalon
 ```
 (lien a ajouter en S6)
 ```
